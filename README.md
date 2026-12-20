@@ -8,8 +8,8 @@
 [![Sponsor @remarkablepc](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/remarkablepc?utm_source=formula-rate-shipping&utm_medium=github-readme)
 [![Donate PayPal](https://img.shields.io/badge/Donate-PayPal%20%2F%20Venmo-00457C?logo=paypal)](https://www.paypal.com/ncp/payment/EKH76RTYHH24S)
 
-> **Quick Download**: [Download Latest formula-rate-shipping.zip (v1.1.0)](https://github.com/remarkablepc/Formula-Rate-Shipping/releases/download/v1.1.0/formula-rate-shipping.zip)  
-> *Always install using the official `formula-rate-shipping.zip` release asset. Do not use GitHub's green "Code → Download ZIP" button for WordPress installation, as GitHub names the inner folder `Formula-Rate-Shipping-main`, which WordPress handles as an incompatible duplicate plugin.*
+> **Download:** [formula-rate-shipping.zip (v1.1.0)](https://github.com/remarkablepc/Formula-Rate-Shipping/releases/latest/download/formula-rate-shipping.zip)  
+> *Install using the `formula-rate-shipping.zip` release asset rather than GitHub's "Code -> Download ZIP" button, which extracts into `Formula-Rate-Shipping-main` instead of `formula-rate-shipping`.*
 
 **Formula Rate Shipping** is a powerful, flexible WooCommerce shipping method plugin that lets you construct custom dynamic shipping and handling formulas, set priority rules by product category, tag, attribute, or variation, apply location and regional overrides, and test everything in real-time with an interactive simulator.
 
