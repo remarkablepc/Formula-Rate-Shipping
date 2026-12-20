@@ -77,8 +77,8 @@ class Formula_Rate_Shipping_Updater {
 
 		if ( ! $force_refresh ) {
 			$cached = get_site_transient( self::TRANSIENT_KEY );
-			if ( false !== $cached && is_array( $cached ) ) {
-				return $cached;
+			if ( false !== $cached ) {
+				return ( 'no_update' === $cached || ! is_array( $cached ) || empty( $cached['version'] ) ) ? false : $cached;
 			}
 		}
 
@@ -92,11 +92,13 @@ class Formula_Rate_Shipping_Updater {
 		) );
 
 		if ( is_wp_error( $response ) || 200 !== wp_remote_retrieve_response_code( $response ) ) {
+			set_site_transient( self::TRANSIENT_KEY, 'no_update', 900 );
 			return false;
 		}
 
 		$body = json_decode( wp_remote_retrieve_body( $response ), true );
 		if ( ! is_array( $body ) || empty( $body['tag_name'] ) ) {
+			set_site_transient( self::TRANSIENT_KEY, 'no_update', 900 );
 			return false;
 		}
 
