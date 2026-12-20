@@ -24,3 +24,11 @@ error_log
 .idea/
 *.sublime-project
 *.sublime-workspace
+
+# Safety Net (Secrets, Client Data, Build & Scratch)
+dist/
+.env
+.env.*
+*.csv
+*.sql
+scratch/
