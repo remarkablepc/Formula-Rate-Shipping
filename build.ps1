@@ -11,6 +11,7 @@ param(
     [switch]$FlatOnly,
     [string]$CommitMsg,
     [switch]$NoCommit,
+    [switch]$NoPush,
     [switch]$DryRun,
     [string]$ChangelogNote,
     [string]$WpPluginDir = "C:\xampp\htdocs\wp\wp-content\plugins\formula-rate-shipping",
@@ -430,6 +431,19 @@ if (-not $NoCommit) {
         Write-Host "[OK] Created Git tag: v$NewVersion" -ForegroundColor Green
     } else {
         Write-Host "[NOTE] No uncommitted changes found or git commit completed." -ForegroundColor Yellow
+    }
+
+    if (-not $NoPush) {
+        Write-Host "`n--- Auto-Pushing Source to origin ---" -ForegroundColor Cyan
+        git push origin main
+        if ($LASTEXITCODE -eq 0) {
+            git push origin "v${NewVersion}" --force
+            Write-Host "[OK] Pushed main and tag v$NewVersion to origin." -ForegroundColor Green
+        } else {
+            Write-Host "[WARN] git push origin main failed; run 'git push' manually." -ForegroundColor Yellow
+        }
+    } else {
+        Write-Host "[SKIP] -NoPush specified; skipping git push." -ForegroundColor Yellow
     }
 }
 
