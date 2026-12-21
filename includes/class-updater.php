@@ -3,9 +3,7 @@
  * Formula Rate Shipping GitHub Updater
  *
  * Checks GitHub releases for updates, delivers native WordPress updater hooks,
- * suppresses the intrusive yellow update banner on the Plugins screen in favor of
- * a clean inline indicator, integrates seamlessly with WP auto-updates, and provides
- * release notes modals.
+ * integrates seamlessly with WP auto-updates, and provides release notes modals.
  *
  * @package FormulaRateShipping
  */
@@ -34,13 +32,10 @@ class Formula_Rate_Shipping_Updater {
 		// 3. Ensure clean directory extraction upon update (prevents folder name collisions)
 		add_filter( 'upgrader_post_install', array( $this, 'filter_upgrader_post_install' ), 10, 3 );
 
-		// 4. Suppress the intrusive yellow update banner row on plugins.php
-		add_action( 'admin_init', array( $this, 'suppress_plugin_update_row_banner' ) );
-
-		// 5. Integrate with native WordPress Core auto-update system
+		// 4. Integrate with native WordPress Core auto-update system
 		add_filter( 'auto_update_plugin', array( $this, 'filter_auto_update_plugin' ), 20, 2 );
 
-		// 6. Manual Update Check action from Settings
+		// 5. Manual Update Check action from Settings or Plugins page
 		add_action( 'admin_post_frs_check_updates', array( $this, 'handle_manual_check' ) );
 	}
 
@@ -268,19 +263,6 @@ class Formula_Rate_Shipping_Updater {
 	}
 
 	/**
-	 * Suppress the giant yellow full-width update banner on plugins.php.
-	 * Keeps the experience clean and quiet.
-	 */
-	public function suppress_plugin_update_row_banner() {
-		global $pagenow;
-		if ( 'plugins.php' !== $pagenow ) {
-			return;
-		}
-
-		remove_action( 'after_plugin_row_' . FORMULA_RATE_SHIPPING_BASENAME, 'wp_plugin_update_row' );
-	}
-
-	/**
 	 * Hook: auto_update_plugin
 	 * Ties Formula Rate Shipping auto-update preference into WordPress's native automatic background update engine.
 	 *
@@ -298,7 +280,20 @@ class Formula_Rate_Shipping_Updater {
 	}
 
 	/**
-	 * Handle manual "Check for Updates" button click from Settings.
+	 * Build the nonced admin-post URL for manual "Check for updates".
+	 *
+	 * @return string
+	 */
+	public function get_check_url() {
+		return wp_nonce_url(
+			admin_url( 'admin-post.php?action=frs_check_updates' ),
+			'frs_check_updates_action',
+			'frs_check_updates_nonce'
+		);
+	}
+
+	/**
+	 * Handle manual "Check for Updates" button click from Settings or Plugins page.
 	 */
 	public function handle_manual_check() {
 		check_admin_referer( 'frs_check_updates_action', 'frs_check_updates_nonce' );

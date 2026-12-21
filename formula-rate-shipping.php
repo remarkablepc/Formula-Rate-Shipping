@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Formula Rate Shipping
+ * Plugin Name:       Formula Rate Shipping for WooCommerce
  * Plugin URI:        https://github.com/remarkablepc/Formula-Rate-Shipping
  * Description:       Calculate dynamic shipping and handling rates using custom formulas, priority item rules (Categories, Tags & Attributes), location overrides, and an interactive real-time tester.
  * Version:           1.1.0
@@ -66,46 +66,19 @@ if ( ! function_exists( 'formula_rate_shipping_add_action_links' ) ) {
 }
 
 /**
- * Add Sponsor, Donate, and Inline Update metadata links to Plugins page.
+ * Add Sponsor, Donate, and conditional Check for updates metadata links to Plugins page.
  */
 if ( ! function_exists( 'formula_rate_shipping_add_plugin_row_meta' ) ) {
 	function formula_rate_shipping_add_plugin_row_meta( $links, $file ) {
 		if ( plugin_basename( __FILE__ ) === $file ) {
-			// Check if update is available from GitHub
-			$updater = formula_rate_shipping_updater();
-			$update  = $updater->is_update_available();
-			if ( $update && ! empty( $update['version'] ) ) {
-				$details_url = add_query_arg(
-					array(
-						'tab'       => 'plugin-information',
-						'plugin'    => 'formula-rate-shipping',
-						'TB_iframe' => 'true',
-						'width'     => '600',
-						'height'    => '500',
-					),
-					self_admin_url( 'plugin-install.php' )
-				);
-
-				$update_url = wp_nonce_url(
-					self_admin_url( 'update.php?action=upgrade-plugin&plugin=' . urlencode( FORMULA_RATE_SHIPPING_BASENAME ) ),
-					'upgrade-plugin_' . FORMULA_RATE_SHIPPING_BASENAME
-				);
-
-				$update_html = '<span style="display:inline-flex;align-items:center;gap:4px;background:#e0f2fe;color:#0369a1;padding:2px 8px;border-radius:4px;font-weight:600;font-size:12px;border:1px solid #bae6fd;">' .
-					'<span class="dashicons dashicons-update" style="font-size:14px;width:14px;height:14px;line-height:14px;"></span> ' .
-					sprintf( esc_html__( 'v%s Available', 'formula-rate-shipping' ), esc_html( $update['version'] ) ) .
-					'</span> ' .
-					'<a href="' . esc_url( $details_url ) . '" class="thickbox open-plugin-details-modal" aria-label="' . esc_attr__( 'View release notes', 'formula-rate-shipping' ) . '" style="font-weight:600;color:#0284c7;">' . esc_html__( 'View Notes', 'formula-rate-shipping' ) . '</a> | ' .
-					'<a href="' . esc_url( $update_url ) . '" class="update-link" aria-label="' . esc_attr__( 'Update Formula Rate Shipping now', 'formula-rate-shipping' ) . '" style="font-weight:700;color:#059669;">' . esc_html__( 'Update Now', 'formula-rate-shipping' ) . '</a>';
-
-				array_unshift( $links, $update_html );
-			}
-
 			$sponsor_link = '<a href="' . esc_url( 'https://github.com/sponsors/remarkablepc?utm_source=formula-rate-shipping&utm_medium=plugin-row-meta&utm_campaign=sponsor' ) . '" target="_blank" rel="noopener noreferrer" style="color: #ea4aaa; font-weight: 600;"><span class="dashicons dashicons-heart" style="font-size: 14px; width: 14px; height: 14px; vertical-align: -2px; margin-right: 2px;"></span>' . esc_html__( 'Sponsor on GitHub', 'formula-rate-shipping' ) . '</a>';
 			$paypal_link  = '<a href="' . esc_url( 'https://www.paypal.com/ncp/payment/EKH76RTYHH24S?utm_source=formula-rate-shipping&utm_medium=plugin-row-meta&utm_campaign=donate' ) . '" target="_blank" rel="noopener noreferrer" style="color: #0070ba; font-weight: 600;"><span class="dashicons dashicons-money-alt" style="font-size: 14px; width: 14px; height: 14px; vertical-align: -2px; margin-right: 2px;"></span>' . esc_html__( 'Donate via PayPal / Venmo', 'formula-rate-shipping' ) . '</a>';
 
 			$links[] = $sponsor_link;
 			$links[] = $paypal_link;
+			if ( function_exists( 'formula_rate_shipping_updater' ) && ! formula_rate_shipping_updater()->is_update_available() ) {
+				$links[] = '<a href="' . esc_url( formula_rate_shipping_updater()->get_check_url() ) . '">' . esc_html__( 'Check for updates', 'formula-rate-shipping' ) . '</a>';
+			}
 		}
 		return $links;
 	}
