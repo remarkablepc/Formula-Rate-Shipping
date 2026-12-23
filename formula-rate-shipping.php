@@ -2,6 +2,7 @@
 /**
  * Plugin Name:       Formula Rate Shipping for WooCommerce
  * Plugin URI:        https://github.com/remarkablepc/Formula-Rate-Shipping
+ * Update URI:        https://github.com/remarkablepc/Formula-Rate-Shipping
  * Description:       Calculate dynamic shipping and handling rates using custom formulas, priority item rules (Categories, Tags & Attributes), location overrides, and an interactive real-time tester.
  * Version:           1.1.0
  * Author:            RemarkablePC
